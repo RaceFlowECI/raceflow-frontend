@@ -41,6 +41,14 @@ function makeIcon(initials: string, color: string) {
 
 // Trail cap per athlete: at one point per ROOM_STATE broadcast this covers a
 // long session while bounding memory; older points are dropped from the tail.
+// Leaflet parses string tooltip content as HTML, and the name is chosen by
+// another user: hand it a node filled with textContent instead.
+function tooltipFor(name: string, isSelf: boolean) {
+  const el = document.createElement('span')
+  el.textContent = isSelf ? `Tú (${name})` : name
+  return el
+}
+
 const MAX_TRAIL_POINTS = 600
 
 export default function Mapa() {
@@ -119,11 +127,11 @@ export default function Mapa() {
       if (existing) {
         existing.setLatLng([a.latitude, a.longitude])
         existing.setIcon(icon)
-        existing.setTooltipContent(isSelf ? `Tú (${a.name})` : a.name)
+        existing.setTooltipContent(tooltipFor(a.name, isSelf))
       } else {
         const marker = L.marker([a.latitude, a.longitude], { icon })
           .addTo(map)
-          .bindTooltip(isSelf ? `Tú (${a.name})` : a.name, { permanent: false, direction: 'top', offset: [0, -20] })
+          .bindTooltip(tooltipFor(a.name, isSelf), { permanent: false, direction: 'top', offset: [0, -20] })
         markersRef.current.set(a.email, marker)
       }
 
