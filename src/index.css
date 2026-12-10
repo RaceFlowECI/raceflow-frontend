@@ -56,8 +56,9 @@ html, body, #root {
 
 button { cursor: pointer; font-family: var(--font); border: none; }
 input  { font-family: var(--font); }
-/* Follows each input's own text colour, so hints stay readable on the dark
-   inputs and on the light Login and default-white ones alike. */
+/* Follows each input's own text colour, so hints stay readable on dark inputs
+   and on light ones (e.g. browser-default white). The login screen sets its
+   own placeholder colour in Login.css. */
 input::placeholder { color: currentColor; opacity: 0.7; } /* ≥4.5:1 light and dark */
 
 .btn-primary {
