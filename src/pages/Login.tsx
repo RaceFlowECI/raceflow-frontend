@@ -80,6 +80,9 @@ export default function Login() {
 
   const toggle = () => { setError(null); setMode(mode === 'login' ? 'register' : 'login') }
 
+  let submitLabel = mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'
+  if (loading) submitLabel = 'Cargando…'
+
   return (
     <div className="rfl">
       {/* Scene: contour mesh + self-drawing GPS route behind the glass */}
@@ -116,8 +119,8 @@ export default function Login() {
             <form onSubmit={handleSubmit} className="rfl-form">
               {mode === 'register' && (
                 <div className="rfl-field">
-                  <label>Nombre completo</label>
-                  <input data-testid="register-name" type="text" placeholder="Juan Sebastián"
+                  <label htmlFor="auth-name">Nombre completo</label>
+                  <input id="auth-name" data-testid="register-name" type="text" placeholder="Juan Sebastián"
                     value={name} onChange={e => setName(e.target.value)} />
                 </div>
               )}
@@ -125,17 +128,17 @@ export default function Login() {
               {error && <p className="rfl-error">{error}</p>}
 
               <div className="rfl-field">
-                <label>Correo electrónico</label>
-                <input data-testid="login-email" type="email" placeholder="atleta@ejemplo.com"
+                <label htmlFor="auth-email">Correo electrónico</label>
+                <input id="auth-email" data-testid="login-email" type="email" placeholder="atleta@ejemplo.com"
                   value={email} onChange={e => setEmail(e.target.value)} />
               </div>
 
               <div className="rfl-field">
                 <div className="rfl-label-row">
-                  <label>Contraseña</label>
+                  <label htmlFor="auth-password">Contraseña</label>
                   {mode === 'login' && <span className="rfl-forgot">¿Olvidaste tu contraseña?</span>}
                 </div>
-                <input data-testid="login-password" type="password" placeholder="••••••••"
+                <input id="auth-password" data-testid="login-password" type="password" placeholder="••••••••"
                   value={password} onChange={e => setPass(e.target.value)} />
                 {mode === 'register' && (
                   <p className="rfl-hint">
@@ -146,7 +149,7 @@ export default function Login() {
               </div>
 
               <button data-testid="auth-submit" type="submit" className="rfl-submit" disabled={loading}>
-                {loading ? 'Cargando…' : mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}
+                {submitLabel}
               </button>
             </form>
           </div>
