@@ -25,15 +25,19 @@ function colorFor(rank: number, isSelf: boolean) {
   return DEFAULT_COLOR
 }
 
+// The initials come from a user-chosen name, so they are set as text on a DOM
+// node instead of being interpolated into an HTML string (XSS).
 function makeIcon(initials: string, color: string) {
-  return L.divIcon({
-    className: '',
-    html: `<div style="
+  const el = document.createElement('div')
+  el.style.cssText = `
       width:36px;height:36px;border-radius:50%;background:${color};
       border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);
       display:flex;align-items:center;justify-content:center;
-      color:white;font-weight:700;font-size:11px;font-family:Inter,sans-serif;
-    ">${initials}</div>`,
+      color:white;font-weight:700;font-size:11px;font-family:Inter,sans-serif;`
+  el.textContent = initials
+  return L.divIcon({
+    className: '',
+    html: el,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
   })
