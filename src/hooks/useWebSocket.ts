@@ -23,6 +23,12 @@ export function useWebSocket(roomCode: string, token: string) {
 
     closedByClientRef.current = false
     setForbidden(false)
+    // The previous socket's close event is ignored once it is replaced, so its
+    // connection state must be reset here: otherwise a rejected handshake in
+    // the new room looks like a dropped connection and is retried first.
+    connectedRef.current = false
+    attemptsRef.current = 0
+    setConnected(false)
 
     const connect = () => {
       const base = import.meta.env.VITE_WS_URL
