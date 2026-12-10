@@ -58,7 +58,12 @@ export function useWebSocket(roomCode: string, token: string) {
         }
       }
 
+      // A socket replaced by a newer one (room or token changed) must not touch
+      // the shared state, which now belongs to the current socket.
+      const isCurrent = () => wsRef.current === ws && !closedByClientRef.current
+
       ws.onclose = () => {
+        if (wsRef.current !== ws) return
         const wasOpen = connectedRef.current
         connectedRef.current = false
         setConnected(false)
@@ -71,13 +76,15 @@ export function useWebSocket(roomCode: string, token: string) {
         // like a network drop. Ask the REST endpoint, which applies the same
         // membership rule: a 403 will not change by retrying.
         getRoomStateStatus(roomCode).then(status => {
-          if (closedByClientRef.current) return
+          if (!isCurrent()) return
           if (status === 403) {
             setForbidden(true)
           } else {
             scheduleReconnect()
           }
-        }).catch(scheduleReconnect)
+        }).catch(() => {
+          if (isCurrent()) scheduleReconnect()
+        })
       }
 
       ws.onerror = (err) => {
