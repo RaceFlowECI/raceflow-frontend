@@ -56,7 +56,9 @@ html, body, #root {
 
 button { cursor: pointer; font-family: var(--font); border: none; }
 input  { font-family: var(--font); }
-input::placeholder { color: rgba(236, 234, 225, 0.34); }
+/* Follows each input's own text colour, so hints stay readable on the dark
+   inputs and on the light Login and default-white ones alike. */
+input::placeholder { color: currentColor; opacity: 0.6; }
 
 .btn-primary {
   width: 100%;

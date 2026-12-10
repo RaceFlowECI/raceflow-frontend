@@ -118,7 +118,7 @@ export default function Salas() {
         <div style={{
           width: 38, height: 38, background: 'var(--teal)', borderRadius: 50,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'var(--paper)', fontWeight: 700, fontSize: 14,
+          color: 'var(--ink)', fontWeight: 700, fontSize: 14,
         }}>{userInitials}</div>
       </div>
 
@@ -142,7 +142,7 @@ export default function Salas() {
                   <p style={{ fontSize: 11, color: 'var(--paper-dim)' }}>Sala {inv.roomCode}</p>
                 </div>
                 <button type="button" onClick={() => acceptInvitation(inv)} disabled={busy} style={{
-                  padding: '8px 14px', background: 'var(--teal)', color: 'var(--paper)',
+                  padding: '8px 14px', background: 'var(--teal)', color: 'var(--ink)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>Unirse</button>
                 <button type="button" onClick={() => dismissInvitation(inv)} style={{

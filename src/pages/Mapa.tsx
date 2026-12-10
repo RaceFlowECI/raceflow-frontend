@@ -32,7 +32,7 @@ function makeIcon(initials: string, color: string) {
       width:36px;height:36px;border-radius:50%;background:${color};
       border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);
       display:flex;align-items:center;justify-content:center;
-      color:white;font-weight:700;font-size:11px;font-family:Inter,sans-serif;
+      color:var(--ink);font-weight:700;font-size:11px;font-family:Inter,sans-serif;
     ">${initials}</div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
@@ -187,7 +187,7 @@ export default function Mapa() {
         <button
           onClick={() => nav(`/sala/${roomCode}/ranking`)}
           style={{
-            background: 'var(--teal)', color: 'var(--paper)', borderRadius: 8,
+            background: 'var(--teal)', color: 'var(--ink)', borderRadius: 8,
             padding: '6px 12px', fontSize: 12, fontWeight: 600,
           }}
         >Ranking</button>
@@ -199,7 +199,8 @@ export default function Mapa() {
         {geoError && (
           <div style={{
             position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1000,
-            background: 'rgba(255,107,74,0.12)', border: '1px solid rgba(255,107,74,0.35)', borderRadius: 10,
+            // Opaque: it sits on the light map tiles, not on a dark panel.
+            background: 'var(--ink-2)', border: '1px solid rgba(255,107,74,0.55)', borderRadius: 10,
             padding: '8px 12px', fontSize: 12, color: 'var(--danger)',
           }}>
             No se pudo obtener tu ubicación ({geoError}). Habilita el permiso de GPS para transmitir tu posición.
@@ -230,7 +231,7 @@ export default function Mapa() {
                 <div style={{
                   width: 26, height: 26, borderRadius: 50, background: colorFor(a.rank, isSelf),
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: 'var(--paper)', fontSize: 9, fontWeight: 700,
+                  color: 'var(--ink)', fontSize: 9, fontWeight: 700,
                 }}>{initialsOf(a.name)}</div>
                 <span style={{ flex: 1, fontSize: 13, color: 'var(--paper)', fontWeight: a.rank === 1 ? 700 : 400 }}>
                   {isSelf ? `Tú (${a.name})` : a.name}

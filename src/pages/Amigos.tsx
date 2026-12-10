@@ -63,7 +63,7 @@ export default function Amigos() {
         display: 'flex', alignItems: 'center', gap: 10,
         background: 'var(--panel)', position: 'sticky', top: 0, zIndex: 10,
       }}>
-        <button onClick={() => nav('/salas')} style={{ background: 'none', fontSize: 20, padding: 4 }}>←</button>
+        <button onClick={() => nav('/salas')} style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}>←</button>
         <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--paper)', flex: 1 }}>Amigos</h1>
       </div>
 
@@ -91,7 +91,7 @@ export default function Amigos() {
             <button
               onClick={doSearch}
               style={{
-                padding: '11px 16px', background: 'var(--teal)', color: 'var(--paper)',
+                padding: '11px 16px', background: 'var(--teal)', color: 'var(--ink)',
                 border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 14,
               }}
             >Buscar</button>
@@ -141,7 +141,7 @@ export default function Amigos() {
                   <p style={{ fontSize: 11, color: 'var(--paper-dim)' }}>{p.fromEmail}</p>
                 </div>
                 <button onClick={() => answer(p.id, true)} style={{
-                  padding: '7px 12px', background: 'var(--teal)', color: 'var(--paper)',
+                  padding: '7px 12px', background: 'var(--teal)', color: 'var(--ink)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>Aceptar</button>
                 <button onClick={() => answer(p.id, false)} style={{
@@ -171,7 +171,7 @@ export default function Amigos() {
               borderBottom: '1px solid #F8FAFC',
             }}>
               <div style={{
-                width: 34, height: 34, borderRadius: 50, background: 'var(--teal)', color: 'var(--paper)',
+                width: 34, height: 34, borderRadius: 50, background: 'var(--teal)', color: 'var(--ink)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 12, fontWeight: 700, flexShrink: 0,
               }}>{initialsOf(f.name)}</div>

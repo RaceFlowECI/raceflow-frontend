@@ -129,7 +129,7 @@ export default function Ranking() {
                   <div style={{
                     width: 36, height: 36, borderRadius: 50, background: COLORS[i % COLORS.length],
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'var(--paper)', fontWeight: 700, fontSize: 12, flexShrink: 0,
+                    color: 'var(--ink)', fontWeight: 700, fontSize: 12, flexShrink: 0,
                   }}>
                     {initialsOf(p.name)}
                   </div>
@@ -195,7 +195,7 @@ export default function Ranking() {
               onClick={joinCall}
               style={{
                 padding: '13px 26px', background: 'var(--teal)', border: 'none',
-                borderRadius: 12, fontSize: 14, fontWeight: 700, color: 'var(--paper)',
+                borderRadius: 12, fontSize: 14, fontWeight: 700, color: 'var(--ink)',
               }}
             >
               🎙 Unirse a la llamada
@@ -217,7 +217,7 @@ export default function Ranking() {
                 onClick={leaveCall}
                 style={{
                   padding: '13px 22px', background: 'var(--danger)', border: 'none',
-                  borderRadius: 12, fontSize: 14, fontWeight: 700, color: 'var(--paper)',
+                  borderRadius: 12, fontSize: 14, fontWeight: 700, color: 'var(--ink)',
                 }}
               >
                 📵 Colgar
@@ -269,7 +269,7 @@ export default function Ranking() {
                     <span style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 700 }}>✓ Invitado</span>
                   ) : (
                     <button onClick={() => invite(f.email)} style={{
-                      padding: '7px 12px', background: 'var(--teal)', color: 'var(--paper)',
+                      padding: '7px 12px', background: 'var(--teal)', color: 'var(--ink)',
                       border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                     }}>Invitar</button>
                   )}
@@ -300,7 +300,7 @@ export default function Ranking() {
           style={{
             flex: 1, padding: '13px', background: 'var(--danger)',
             border: 'none', borderRadius: 12,
-            fontSize: 14, fontWeight: 600, color: 'var(--paper)',
+            fontSize: 14, fontWeight: 600, color: 'var(--ink)',
           }}
           onClick={() => nav('/salas')}
         >
