@@ -25,18 +25,30 @@ function colorFor(rank: number, isSelf: boolean) {
   return DEFAULT_COLOR
 }
 
+// The initials come from a user-chosen name, so they are set as text on a DOM
+// node instead of being interpolated into an HTML string (XSS).
 function makeIcon(initials: string, color: string) {
-  return L.divIcon({
-    className: '',
-    html: `<div style="
+  const el = document.createElement('div')
+  el.style.cssText = `
       width:36px;height:36px;border-radius:50%;background:${color};
       border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);
       display:flex;align-items:center;justify-content:center;
-      color:var(--ink);font-weight:700;font-size:11px;font-family:Inter,sans-serif;
-    ">${initials}</div>`,
+      color:var(--ink);font-weight:700;font-size:11px;font-family:Inter,sans-serif;`
+  el.textContent = initials
+  return L.divIcon({
+    className: '',
+    html: el,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
   })
+}
+
+// Leaflet parses string tooltip content as HTML, and the name is chosen by
+// another user: hand it a node filled with textContent instead.
+function tooltipFor(name: string, isSelf: boolean) {
+  const el = document.createElement('span')
+  el.textContent = isSelf ? `Tú (${name})` : name
+  return el
 }
 
 // Trail cap per athlete: at one point per ROOM_STATE broadcast this covers a
@@ -119,11 +131,11 @@ export default function Mapa() {
       if (existing) {
         existing.setLatLng([a.latitude, a.longitude])
         existing.setIcon(icon)
-        existing.setTooltipContent(isSelf ? `Tú (${a.name})` : a.name)
+        existing.setTooltipContent(tooltipFor(a.name, isSelf))
       } else {
         const marker = L.marker([a.latitude, a.longitude], { icon })
           .addTo(map)
-          .bindTooltip(isSelf ? `Tú (${a.name})` : a.name, { permanent: false, direction: 'top', offset: [0, -20] })
+          .bindTooltip(tooltipFor(a.name, isSelf), { permanent: false, direction: 'top', offset: [0, -20] })
         markersRef.current.set(a.email, marker)
       }
 
@@ -172,6 +184,7 @@ export default function Mapa() {
         display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
       }}>
         <button
+          type="button"
           onClick={() => nav('/salas')}
           style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}
         >←</button>
@@ -185,6 +198,7 @@ export default function Mapa() {
           </div>
         </div>
         <button
+          type="button"
           onClick={() => nav(`/sala/${roomCode}/ranking`)}
           style={{
             background: 'var(--teal)', color: 'var(--ink)', borderRadius: 8,
