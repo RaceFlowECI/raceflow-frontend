@@ -58,7 +58,7 @@ button { cursor: pointer; font-family: var(--font); border: none; }
 input  { font-family: var(--font); }
 /* Follows each input's own text colour, so hints stay readable on the dark
    inputs and on the light Login and default-white ones alike. */
-input::placeholder { color: currentColor; opacity: 0.6; }
+input::placeholder { color: currentColor; opacity: 0.7; } /* ≥4.5:1 light and dark */
 
 .btn-primary {
   width: 100%;
@@ -75,6 +75,10 @@ input::placeholder { color: currentColor; opacity: 0.6; }
 }
 .btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(22, 214, 190, 0.35); }
 .btn-primary:active { opacity: 0.9; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary { transition: box-shadow 0.16s, background 0.2s; }
+  .btn-primary:hover { transform: none; }
+}
 
 .btn-dark {
   width: 100%;
