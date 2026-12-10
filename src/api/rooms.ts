@@ -14,7 +14,13 @@ export const createRoom = (name: string): Promise<CreateRoomResponse> =>
     body: JSON.stringify({ name }),
   }).then(r => { if (!r.ok) throw r; return r.json() })
 
-export const joinRoom = (roomCode: string, name: string): Promise<JoinRoomResponse> =>
+// Only the HTTP status matters to the caller: 403 means the user has not
+// joined this room. Network failures resolve to 0.
+export const getRoomStateStatus = (roomCode: string): Promise<number> =>
+  fetch(`${BASE}/rooms/${encodeURIComponent(roomCode)}/state`, { headers: authHeader() })
+    .then(r => r.status, () => 0)
+
+export const joinRoom =(roomCode: string, name: string): Promise<JoinRoomResponse> =>
   fetch(`${BASE}/rooms/join`, {
     method: 'POST',
     headers: authHeader(),
