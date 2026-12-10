@@ -26,7 +26,7 @@ export const getRoomStateStatus = (roomCode: string): Promise<number> =>
     signal: AbortSignal.timeout(ROOM_STATE_PROBE_TIMEOUT_MS),
   }).then(r => r.status, () => 0)
 
-export const joinRoom =(roomCode: string, name: string): Promise<JoinRoomResponse> =>
+export const joinRoom = (roomCode: string, name: string): Promise<JoinRoomResponse> =>
   fetch(`${BASE}/rooms/join`, {
     method: 'POST',
     headers: authHeader(),
