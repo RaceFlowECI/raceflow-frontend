@@ -77,7 +77,7 @@ export function useWebSocket(roomCode: string, token: string) {
           } else {
             scheduleReconnect()
           }
-        })
+        }).catch(scheduleReconnect)
       }
 
       ws.onerror = (err) => {
