@@ -57,6 +57,9 @@
 /* ---------- Auth card: two sliding panels ---------- */
 .rfl-auth {
   position: relative; z-index: 2; width: 100%; max-width: 760px; min-height: 480px;
+  /* Both panels share one grid row and stay in normal flow, so the card grows
+     with its content (zoomed text) instead of clipping the form. */
+  display: grid; grid-template-columns: 1fr 1fr;
   border-radius: 22px; overflow: hidden;
   background: var(--glass);
   backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
@@ -67,7 +70,7 @@
 
 /* Form column — left half; slides to the right half in register mode */
 .rfl-formcol {
-  position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+  grid-row: 1; grid-column: 1;
   display: flex; align-items: center; justify-content: center; padding: 40px 38px;
   transition: transform .7s var(--slide);
 }
@@ -75,7 +78,7 @@
 
 /* Branded aside — right half; slides to the left half in register mode */
 .rfl-aside {
-  position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+  position: relative; grid-row: 1; grid-column: 2;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 40px 36px; color: var(--ink);
   background:
@@ -113,7 +116,7 @@
   font-family: var(--body); font-size: 14px; color: var(--paper); outline: none;
   transition: border-color .2s, box-shadow .2s, background .2s;
 }
-.rfl-field input::placeholder { color: rgba(236,234,225,0.32); }
+.rfl-field input::placeholder { color: rgba(236,234,225,0.62); } /* ≥4.5:1 on the input */
 .rfl-field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(22,214,190,.14); background: rgba(9,12,10,0.55); }
 .rfl-label-row { display: flex; justify-content: space-between; align-items: center; }
 .rfl-forgot { font-family: var(--mono); font-size: 9.5px; color: var(--teal); cursor: pointer; }

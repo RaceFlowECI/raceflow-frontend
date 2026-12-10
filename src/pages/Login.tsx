@@ -153,7 +153,7 @@ export default function Login() {
         </section>
 
         <aside className="rfl-aside">
-          <div key={mode} className="rfl-formcard">
+          <div className="rfl-formcard">
             <h3>{mode === 'login' ? '¡BIENVENIDO DE NUEVO!' : '¡ÚNETE A LA MANADA!'}</h3>
             <p>
               {mode === 'login'
