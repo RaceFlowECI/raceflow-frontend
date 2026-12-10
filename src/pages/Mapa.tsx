@@ -43,8 +43,6 @@ function makeIcon(initials: string, color: string) {
   })
 }
 
-// Trail cap per athlete: at one point per ROOM_STATE broadcast this covers a
-// long session while bounding memory; older points are dropped from the tail.
 // Leaflet parses string tooltip content as HTML, and the name is chosen by
 // another user: hand it a node filled with textContent instead.
 function tooltipFor(name: string, isSelf: boolean) {
@@ -53,6 +51,8 @@ function tooltipFor(name: string, isSelf: boolean) {
   return el
 }
 
+// Trail cap per athlete: at one point per ROOM_STATE broadcast this covers a
+// long session while bounding memory; older points are dropped from the tail.
 const MAX_TRAIL_POINTS = 600
 
 export default function Mapa() {
