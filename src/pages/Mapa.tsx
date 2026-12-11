@@ -67,7 +67,7 @@ export default function Mapa() {
   const claims = token ? decodeToken(token) : null
   const selfEmail = (claims?.sub as string) ?? ''
 
-  const { ranking, sendPosition, connected } = useWebSocket(roomCode ?? '', token)
+  const { ranking, sendPosition, connected, forbidden } = useWebSocket(roomCode ?? '', token)
   const { latitude, longitude, error: geoError } = useGeolocation()
   const hasCenteredRef = useRef(false)
 
@@ -210,7 +210,27 @@ export default function Mapa() {
       {/* Map */}
       <div style={{ position: 'relative', flex: 1 }}>
         <div ref={mapRef} style={{ position: 'absolute', inset: 0 }} />
-        {geoError && (
+        {forbidden && (
+          <div role="alert" style={{
+            position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1001,
+            background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 10,
+            padding: '10px 12px', fontSize: 13, color: '#B91C1C',
+            display: 'flex', alignItems: 'center', gap: 10,
+          }}>
+            <span style={{ flex: 1 }}>
+              No eres miembro de la sala {roomCode}. Únete con su código para ver la carrera.
+            </span>
+            <button
+              type="button"
+              onClick={() => nav('/salas')}
+              style={{
+                background: '#B91C1C', color: '#fff', borderRadius: 8,
+                padding: '6px 12px', fontSize: 12, fontWeight: 600, flexShrink: 0,
+              }}
+            >Ir a Salas</button>
+          </div>
+        )}
+        {!forbidden && geoError && (
           <div style={{
             position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1000,
             // Opaque: it sits on the light map tiles, not on a dark panel.
