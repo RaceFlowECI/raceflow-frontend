@@ -14,6 +14,18 @@ export const createRoom = (name: string): Promise<CreateRoomResponse> =>
     body: JSON.stringify({ name }),
   }).then(r => { if (!r.ok) throw r; return r.json() })
 
+// Only the HTTP status matters to the caller: 403 means the user has not
+// joined this room. Network failures and timeouts resolve to 0. The timeout
+// matters: the caller only retries the WebSocket once this settles, so a
+// stalled request would block reconnection after an outage.
+const ROOM_STATE_PROBE_TIMEOUT_MS = 5000
+
+export const getRoomStateStatus = (roomCode: string): Promise<number> =>
+  fetch(`${BASE}/rooms/${encodeURIComponent(roomCode)}/state`, {
+    headers: authHeader(),
+    signal: AbortSignal.timeout(ROOM_STATE_PROBE_TIMEOUT_MS),
+  }).then(r => r.status, () => 0)
+
 export const joinRoom = (roomCode: string, name: string): Promise<JoinRoomResponse> =>
   fetch(`${BASE}/rooms/join`, {
     method: 'POST',
