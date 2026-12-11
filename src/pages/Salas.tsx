@@ -5,9 +5,12 @@ import { createRoom, joinRoom } from '../api/rooms'
 import { declineInvitation, myInvitations } from '../api/friends'
 import type { RoomInvitation } from '../types/raceflow'
 
+/** Room codes are 8 characters (see RoomManager in realtime-service). */
+const ROOM_CODE_LENGTH = 8
+
 export default function Salas() {
   const nav   = useNavigate()
-  const [code, setCode] = useState<string[]>(Array(6).fill(''))
+  const [code, setCode] = useState<string[]>(Array(ROOM_CODE_LENGTH).fill(''))
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [invitations, setInvitations] = useState<RoomInvitation[]>([])
@@ -49,8 +52,10 @@ export default function Salas() {
     try {
       const res = await joinRoom(joinCode, userName)
       nav(`/sala/${res.roomCode}/mapa`)
-    } catch {
-      setError('Código de sala inválido')
+    } catch (err) {
+      setError(err instanceof Response && err.status === 429
+        ? 'Demasiados intentos fallidos. Espera unos minutos.'
+        : 'Código de sala inválido')
     } finally {
       setBusy(false)
     }
@@ -86,8 +91,8 @@ export default function Salas() {
     if (v && i < 5) refs.current[i + 1]?.focus()
   }
   const handlePaste = (e: React.ClipboardEvent) => {
-    const text = e.clipboardData.getData('text').replace(/\s/g, '').toUpperCase().slice(0, 6)
-    const next  = Array(6).fill('')
+    const text = e.clipboardData.getData('text').replace(/\s/g, '').toUpperCase().slice(0, ROOM_CODE_LENGTH)
+    const next  = Array(ROOM_CODE_LENGTH).fill('')
     text.split('').forEach((c, i) => { next[i] = c })
     setCode(next)
     refs.current[Math.min(text.length, 5)]?.focus()
@@ -178,7 +183,7 @@ export default function Salas() {
                 onKeyDown={e => handleKey(i, e)}
                 style={{
                   // minWidth: 0 lets the inputs shrink below their intrinsic
-                  // width so the 6 boxes fit on narrow (mobile) screens
+                  // width so all the code boxes fit on narrow (mobile) screens
                   flex: 1, minWidth: 0, width: '100%', boxSizing: 'border-box',
                   height: 48, textAlign: 'center',
                   border: c ? '2px solid var(--teal)' : '2px solid var(--line)',
@@ -194,9 +199,9 @@ export default function Salas() {
           <button
             type="button"
             className="btn-primary"
-            disabled={joinCode.length < 6 || busy}
+            disabled={joinCode.length < ROOM_CODE_LENGTH || busy}
             onClick={handleJoin}
-            style={{ opacity: joinCode.length < 6 ? 0.5 : 1 }}
+            style={{ opacity: joinCode.length < ROOM_CODE_LENGTH ? 0.5 : 1 }}
           >
             Unirse a la sala
           </button>

@@ -16,7 +16,7 @@ const safeQuery = (q: string): string => {
 }
 
 const safeRoomCode = (code: string): string => {
-  if (!/^[A-Za-z0-9]{6}$/.test(code)) throw new Error('Código de sala inválido')
+  if (!/^[A-Za-z0-9]{8}$/.test(code)) throw new Error('Código de sala inválido')
   return code
 }
 

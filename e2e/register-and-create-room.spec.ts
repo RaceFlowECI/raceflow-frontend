@@ -28,6 +28,6 @@ test.describe('register and create a room', () => {
     await page.getByTestId('create-room').click()
 
     // Room creation redirects to /sala/{CODE}/mapa with a real 6-char code
-    await expect(page).toHaveURL(/\/sala\/[A-Z0-9]{6}\/mapa$/, { timeout: 10_000 })
+    await expect(page).toHaveURL(/\/sala\/[A-Z0-9]{8}\/mapa$/, { timeout: 10_000 })
   })
 })
