@@ -11,7 +11,7 @@ import { useGeolocation } from '../hooks/useGeolocation'
 const FALLBACK_CENTER: [number, number] = [4.6097, -74.0817] // Bogotá city center
 const FALLBACK_ZOOM = 12
 const LOCATED_ZOOM = 16
-const SELF_COLOR = '#17C3B2'
+const SELF_COLOR = '#16D6BE'
 const RANK_COLORS = ['#FFD700', '#C0C0C0', '#CD7F32'] // oro, plata, bronce
 const DEFAULT_COLOR = '#3B82F6'
 
@@ -33,7 +33,7 @@ function makeIcon(initials: string, color: string) {
       width:36px;height:36px;border-radius:50%;background:${color};
       border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);
       display:flex;align-items:center;justify-content:center;
-      color:white;font-weight:700;font-size:11px;font-family:Inter,sans-serif;`
+      color:var(--ink);font-weight:700;font-size:11px;font-family:Inter,sans-serif;`
   el.textContent = initials
   return L.divIcon({
     className: '',
@@ -176,20 +176,20 @@ export default function Mapa() {
   }, [ranking, selfEmail])
 
   return (
-    <div className="shell" style={{ background: '#fff' }}>
+    <div className="shell" style={{ background: 'var(--panel)' }}>
       {/* Header */}
       <div style={{
         padding: '14px 16px',
-        background: '#0A1628',
+        background: 'var(--ink-2)',
         display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
       }}>
         <button
           type="button"
           onClick={() => nav('/salas')}
-          style={{ background: 'none', color: '#fff', fontSize: 20, padding: 4 }}
+          style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}
         >←</button>
         <div style={{ flex: 1 }}>
-          <p style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>
+          <p style={{ color: 'var(--paper)', fontWeight: 700, fontSize: 15 }}>
             Sala {roomCode}
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
@@ -201,7 +201,7 @@ export default function Mapa() {
           type="button"
           onClick={() => nav(`/sala/${roomCode}/ranking`)}
           style={{
-            background: '#17C3B2', color: '#fff', borderRadius: 8,
+            background: 'var(--teal)', color: 'var(--ink)', borderRadius: 8,
             padding: '6px 12px', fontSize: 12, fontWeight: 600,
           }}
         >Ranking</button>
@@ -213,8 +213,9 @@ export default function Mapa() {
         {forbidden && (
           <div role="alert" style={{
             position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1001,
-            background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 10,
-            padding: '10px 12px', fontSize: 13, color: '#B91C1C',
+            // Opaque dark panel like the GPS warning: it sits on the light tiles.
+            background: 'var(--ink-2)', border: '1px solid rgba(255,107,74,0.55)', borderRadius: 10,
+            padding: '10px 12px', fontSize: 13, color: 'var(--danger)',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
             <span style={{ flex: 1 }}>
@@ -224,7 +225,7 @@ export default function Mapa() {
               type="button"
               onClick={() => nav('/salas')}
               style={{
-                background: '#B91C1C', color: '#fff', borderRadius: 8,
+                background: 'var(--danger)', color: 'var(--ink)', borderRadius: 8,
                 padding: '6px 12px', fontSize: 12, fontWeight: 600, flexShrink: 0,
               }}
             >Ir a Salas</button>
@@ -233,8 +234,9 @@ export default function Mapa() {
         {!forbidden && geoError && (
           <div style={{
             position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1000,
-            background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 10,
-            padding: '8px 12px', fontSize: 12, color: '#B91C1C',
+            // Opaque: it sits on the light map tiles, not on a dark panel.
+            background: 'var(--ink-2)', border: '1px solid rgba(255,107,74,0.55)', borderRadius: 10,
+            padding: '8px 12px', fontSize: 12, color: 'var(--danger)',
           }}>
             No se pudo obtener tu ubicación ({geoError}). Habilita el permiso de GPS para transmitir tu posición.
           </div>
@@ -243,14 +245,14 @@ export default function Mapa() {
 
       {/* Mini ranking panel */}
       <div style={{
-        background: '#fff', borderTop: '1px solid #F1F5F9',
+        background: 'var(--panel)', borderTop: '1px solid var(--line)',
         padding: '12px 16px', flexShrink: 0,
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#0A1628' }}>Ranking en vivo</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--paper)' }}>Ranking en vivo</span>
           <span
             onClick={() => nav(`/sala/${roomCode}/ranking`)}
-            style={{ fontSize: 12, color: '#17C3B2', fontWeight: 600, cursor: 'pointer' }}
+            style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 600, cursor: 'pointer' }}
           >Ver completo →</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
@@ -258,18 +260,18 @@ export default function Mapa() {
             const isSelf = a.email === selfEmail
             return (
               <div key={a.email} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ fontSize: 12, color: '#94A3B8', width: 16, textAlign: 'center' }}>
+                <span style={{ fontSize: 12, color: 'var(--paper-dim)', width: 16, textAlign: 'center' }}>
                   {a.rank}
                 </span>
                 <div style={{
                   width: 26, height: 26, borderRadius: 50, background: colorFor(a.rank, isSelf),
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#fff', fontSize: 9, fontWeight: 700,
+                  color: 'var(--ink)', fontSize: 9, fontWeight: 700,
                 }}>{initialsOf(a.name)}</div>
-                <span style={{ flex: 1, fontSize: 13, color: '#1E293B', fontWeight: a.rank === 1 ? 700 : 400 }}>
+                <span style={{ flex: 1, fontSize: 13, color: 'var(--paper)', fontWeight: a.rank === 1 ? 700 : 400 }}>
                   {isSelf ? `Tú (${a.name})` : a.name}
                 </span>
-                <span style={{ fontSize: 13, fontWeight: 600, color: a.rank === 1 ? '#17C3B2' : '#64748B' }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: a.rank === 1 ? 'var(--teal)' : 'var(--paper-dim)' }}>
                   {a.distanceKm.toFixed(2)} km
                 </span>
               </div>
@@ -278,8 +280,8 @@ export default function Mapa() {
         </div>
       </div>
 
-      <div style={{ padding: '8px', background: '#fff', borderTop: '1px solid #F1F5F9', flexShrink: 0 }}>
-        <p style={{ fontSize: 10, color: '#CBD5E1', textAlign: 'center' }}>
+      <div style={{ padding: '8px', background: 'var(--panel)', borderTop: '1px solid var(--line)', flexShrink: 0 }}>
+        <p style={{ fontSize: 10, color: 'var(--paper-dim)', textAlign: 'center' }}>
           Vite/React + Leaflet.js + WebSocket · RaceFlow Realtime Service
         </p>
       </div>
