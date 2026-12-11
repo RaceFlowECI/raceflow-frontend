@@ -213,8 +213,9 @@ export default function Mapa() {
         {forbidden && (
           <div role="alert" style={{
             position: 'absolute', top: 10, left: 10, right: 10, zIndex: 1001,
-            background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 10,
-            padding: '10px 12px', fontSize: 13, color: '#B91C1C',
+            // Opaque dark panel like the GPS warning: it sits on the light tiles.
+            background: 'var(--ink-2)', border: '1px solid rgba(255,107,74,0.55)', borderRadius: 10,
+            padding: '10px 12px', fontSize: 13, color: 'var(--danger)',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
             <span style={{ flex: 1 }}>
@@ -224,7 +225,7 @@ export default function Mapa() {
               type="button"
               onClick={() => nav('/salas')}
               style={{
-                background: '#B91C1C', color: '#fff', borderRadius: 8,
+                background: 'var(--danger)', color: 'var(--ink)', borderRadius: 8,
                 padding: '6px 12px', fontSize: 12, fontWeight: 600, flexShrink: 0,
               }}
             >Ir a Salas</button>
