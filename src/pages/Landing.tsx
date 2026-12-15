@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
+import LegalLinks from '../components/LegalLinks'
 import './Landing.css'
 
-// Live-ranking mock for the leaderboard (demo content, same spirit as before).
+// Fictional sample data for the leaderboard illustration (labeled as an example in the UI).
 const BOARD = [
   { pos: 1, name: 'Ana Rodríguez', km: '12.4', width: '96%', lead: true },
-  { pos: 2, name: 'Juan Guayazán', km: '11.8', width: '88%', lead: false },
+  { pos: 2, name: 'Luis Peña',     km: '11.8', width: '88%', lead: false },
   { pos: 3, name: 'Camila Torres', km: '10.9', width: '79%', lead: false },
   { pos: 4, name: 'Diego Marín',   km: '9.6',  width: '68%', lead: false },
 ]
@@ -18,7 +19,7 @@ const FEATURES = [
   {
     num: 'F.02', title: 'Ranking instantáneo',
     sub: 'El orden cambia con cada metro recorrido.',
-    bullets: ['Recálculo con cada posición', 'SLO p99 ≤ 1 segundo', 'Distancia por Haversine'],
+    bullets: ['Recálculo con cada posición', 'Objetivo: menos de 1 segundo', 'Distancia por Haversine'],
   },
   {
     num: 'F.03', title: 'Chat de voz P2P',
@@ -28,14 +29,14 @@ const FEATURES = [
   {
     num: 'F.04', title: 'Amigos e invitaciones',
     sub: 'Arma tu grupo y entrena en manada.',
-    bullets: ['Solicitudes de amistad', 'Invita a tu sala a un toque', 'O comparte un código de 6'],
+    bullets: ['Solicitudes de amistad', 'Invita a tu sala a un toque', 'O comparte el código de la sala'],
   },
 ]
 
-// Verifiable capability metrics — defensible under questioning, not a fake user count.
+// Architecture facts, not usage claims. The latency figure is a design target, labeled as such.
 const GAUGES = [
   { v: '6',    l: 'microservicios\nindependientes' },
-  { v: '<1s',  l: 'ranking recalculado\n(p99)' },
+  { v: '<1s',  l: 'objetivo de recálculo\ndel ranking' },
   { v: '100%', l: 'en tiempo real\nvía WebSocket' },
   { v: 'P2P',  l: 'audio directo\nentre atletas' },
 ]
@@ -74,7 +75,7 @@ export default function Landing() {
       <div className="rf-shell">
         {/* NAV */}
         <nav className="rf-nav">
-          <a className="rf-word" href="/"><img src="/logo.png" alt="" /> RACE<b>FLOW</b></a>
+          <a className="rf-word" href="/" aria-label="RaceFlow, inicio"><img src="/logo.png" alt="" /> RACE<b>FLOW</b></a>
           <div className="rf-nav-right">
             <span className="rf-coord">LAT 4.6097 · LNG −74.0817</span>
             <Link className="rf-signin" to="/login">Iniciar sesión</Link>
@@ -158,7 +159,7 @@ export default function Landing() {
         <section className="rf-feat">
           <div className="rf-feat-head">
             <h2>Todo tu equipo,<br />un solo pulso</h2>
-            <p>04 capacidades · en producción</p>
+            <p>04 capacidades</p>
           </div>
           {FEATURES.map(f => (
             <article key={f.num} className="rf-row">
@@ -173,7 +174,7 @@ export default function Landing() {
         <section className="rf-board-wrap" aria-label="Ejemplo de ranking en vivo">
           <div className="rf-board">
             <div className="rf-board-top">
-              <span>Sala K7X2M9 · ranking</span>
+              <span>Ejemplo · ranking de una sala</span>
               <span className="live"><i />En vivo</span>
             </div>
             {BOARD.map(r => (
@@ -196,7 +197,8 @@ export default function Landing() {
 
         <footer className="rf-foot">
           <span><b>RACEFLOW</b> · entrenamiento colaborativo en tiempo real</span>
-          <span>ARSW 2026·1 — Escuela Colombiana de Ingeniería Julio Garavito</span>
+          <span>Proyecto académico · ARSW 2026·1 — Escuela Colombiana de Ingeniería Julio Garavito</span>
+          <LegalLinks className="rf-legal" />
         </footer>
       </div>
     </div>

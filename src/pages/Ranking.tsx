@@ -66,6 +66,7 @@ export default function Ranking() {
         display: 'flex', alignItems: 'center', gap: 10,
       }}>
         <button
+          type="button" aria-label="Volver al mapa de la sala"
           onClick={() => nav(`/sala/${roomCode}/mapa`)}
           style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}
         >←</button>
@@ -203,6 +204,7 @@ export default function Ranking() {
           ) : (
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
               <button
+                type="button" aria-pressed={muted}
                 onClick={toggleMute}
                 style={{
                   padding: '13px 22px', borderRadius: 12, fontSize: 14, fontWeight: 700,
@@ -243,6 +245,7 @@ export default function Ranking() {
           border: '1px solid var(--line)', marginTop: 16,
         }}>
           <button
+            type="button" aria-expanded={showInvite}
             onClick={openInvite}
             style={{
               width: '100%', padding: '12px', background: 'rgba(22,214,190,0.12)', color: 'var(--teal)',
@@ -268,7 +271,7 @@ export default function Ranking() {
                   {invited.includes(f.email) ? (
                     <span style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 700 }}>✓ Invitado</span>
                   ) : (
-                    <button onClick={() => invite(f.email)} style={{
+                    <button type="button" onClick={() => invite(f.email)} style={{
                       padding: '7px 12px', background: 'var(--teal)', color: 'var(--ink)',
                       border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                     }}>Invitar</button>

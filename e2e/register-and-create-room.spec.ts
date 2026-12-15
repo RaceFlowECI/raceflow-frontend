@@ -20,6 +20,7 @@ test.describe('register and create a room', () => {
     await page.getByTestId('register-name').fill('E2E Athlete')
     await page.getByTestId('login-email').fill(uniqueEmail)
     await page.getByTestId('login-password').fill('E2ePassword123')
+    await page.getByTestId('register-consent').check()
     await page.getByTestId('auth-submit').click()
 
     // Successful registration redirects to /salas

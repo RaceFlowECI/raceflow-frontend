@@ -5,6 +5,7 @@ import Salas   from './pages/Salas'
 import Amigos  from './pages/Amigos'
 import Mapa    from './pages/Mapa'
 import Ranking from './pages/Ranking'
+import { Privacidad, Terminos, Cookies } from './pages/Legal'
 
 export default function App() {
   return (
@@ -16,6 +17,9 @@ export default function App() {
         <Route path="/amigos"        element={<Amigos />} />
         <Route path="/sala/:id/mapa" element={<Mapa />} />
         <Route path="/sala/:id/ranking" element={<Ranking />} />
+        <Route path="/privacidad"    element={<Privacidad />} />
+        <Route path="/terminos"      element={<Terminos />} />
+        <Route path="/cookies"       element={<Cookies />} />
       </Routes>
     </BrowserRouter>
   )

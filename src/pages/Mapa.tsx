@@ -78,11 +78,13 @@ export default function Mapa() {
       center:  FALLBACK_CENTER,
       zoom:    FALLBACK_ZOOM,
       zoomControl: false,
-      attributionControl: false,
+      // OpenStreetMap's licence (ODbL) and tile policy require visible attribution.
+      attributionControl: true,
     })
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map)
 
     leafRef.current = map
@@ -186,6 +188,7 @@ export default function Mapa() {
         <button
           type="button"
           onClick={() => nav('/salas')}
+          aria-label="Volver a salas"
           style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}
         >←</button>
         <div style={{ flex: 1 }}>

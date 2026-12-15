@@ -145,7 +145,8 @@ export default function Salas() {
                   padding: '8px 14px', background: 'var(--teal)', color: 'var(--ink)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>Unirse</button>
-                <button type="button" onClick={() => dismissInvitation(inv)} style={{
+                <button type="button" aria-label={`Descartar invitación de ${inv.fromName}`}
+                  onClick={() => dismissInvitation(inv)} style={{
                   padding: '8px 12px', background: 'var(--panel-2)', color: 'var(--paper-dim)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>✕</button>
@@ -172,6 +173,7 @@ export default function Salas() {
               <input
                 key={i}
                 ref={el => { refs.current[i] = el }}
+                aria-label={`Carácter ${i + 1} del código de sala`}
                 value={c}
                 maxLength={1}
                 onChange={e => handleChange(i, e.target.value)}
