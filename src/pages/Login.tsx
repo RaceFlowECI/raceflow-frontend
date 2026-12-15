@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { login, register, saveToken } from '../api/auth'
+import LegalLinks from '../components/LegalLinks'
 import './Login.css'
 
 // Hand-drawn "recorded route" behind the glass (viewBox 0 0 400 400).
@@ -41,12 +42,17 @@ export default function Login() {
   const [mode, setMode]       = useState<'login' | 'register'>('login')
   const [error, setError]     = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [acceptedLegal, setAcceptedLegal] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
 
     if (mode === 'register') {
+      if (!acceptedLegal) {
+        setError('Debes aceptar los términos y autorizar el tratamiento de tus datos para crear la cuenta')
+        return
+      }
       const validationError = validateRegistration(email, password)
       if (validationError) {
         setError(validationError)
@@ -121,32 +127,47 @@ export default function Login() {
                 <div className="rfl-field">
                   <label htmlFor="auth-name">Nombre completo</label>
                   <input id="auth-name" data-testid="register-name" type="text" placeholder="Juan Sebastián"
+                    required autoComplete="name"
                     value={name} onChange={e => setName(e.target.value)} />
                 </div>
               )}
 
-              {error && <p className="rfl-error">{error}</p>}
+              {error && <p className="rfl-error" role="alert">{error}</p>}
 
               <div className="rfl-field">
                 <label htmlFor="auth-email">Correo electrónico</label>
                 <input id="auth-email" data-testid="login-email" type="email" placeholder="atleta@ejemplo.com"
+                  required autoComplete="email"
                   value={email} onChange={e => setEmail(e.target.value)} />
               </div>
 
               <div className="rfl-field">
                 <div className="rfl-label-row">
                   <label htmlFor="auth-password">Contraseña</label>
-                  {mode === 'login' && <span className="rfl-forgot">¿Olvidaste tu contraseña?</span>}
                 </div>
                 <input id="auth-password" data-testid="login-password" type="password" placeholder="••••••••"
+                  required autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                  aria-describedby={mode === 'register' ? 'auth-password-hint' : undefined}
                   value={password} onChange={e => setPass(e.target.value)} />
                 {mode === 'register' && (
-                  <p className="rfl-hint">
+                  <p className="rfl-hint" id="auth-password-hint">
                     Mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.
                     No puede ser igual a tu correo.
                   </p>
                 )}
               </div>
+
+              {mode === 'register' && (
+                <div className="rfl-consent">
+                  <input id="auth-consent" data-testid="register-consent" type="checkbox" required
+                    checked={acceptedLegal} onChange={e => setAcceptedLegal(e.target.checked)} />
+                  <label htmlFor="auth-consent">
+                    Acepto los <Link to="/terminos" target="_blank">términos y condiciones</Link> y autorizo el
+                    tratamiento de mis datos personales según la{' '}
+                    <Link to="/privacidad" target="_blank">política de tratamiento de datos</Link>.
+                  </label>
+                </div>
+              )}
 
               <button data-testid="auth-submit" type="submit" className="rfl-submit" disabled={loading}>
                 {submitLabel}
@@ -170,7 +191,7 @@ export default function Login() {
         </aside>
       </div>
 
-      <p className="rfl-foot">AUTH SERVICE · REST · #authenticate</p>
+      <LegalLinks className="rfl-foot" />
     </div>
   )
 }

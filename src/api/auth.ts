@@ -1,12 +1,14 @@
 import type { AuthResponse } from '../types/raceflow'
+import { LEGAL_VERSION } from '../legal/info'
 
 const BASE = import.meta.env.VITE_API_AUTH
 
+/** Registers an athlete. Only call it after they ticked the legal-acceptance box. */
 export const register = (email: string, password: string, name: string, sport?: string): Promise<AuthResponse> =>
   fetch(`${BASE}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password, name, sport }),
+    body: JSON.stringify({ email, password, name, sport, acceptedLegal: true, legalVersion: LEGAL_VERSION }),
   }).then(r => { if (!r.ok) throw r; return r.json() })
 
 export const login = (email: string, password: string): Promise<AuthResponse> =>

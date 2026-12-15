@@ -1,0 +1,39 @@
+/* Legal pages: plain, readable long-form text on the app's dark theme. */
+.legal {
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.legal-top, .legal-foot {
+  padding: 20px clamp(20px, 5vw, 48px);
+}
+.legal-top { border-bottom: 1px solid var(--paper-faint); }
+.legal-foot { border-top: 1px solid var(--paper-faint); margin-top: auto; }
+.legal-home {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--paper); text-decoration: none; font-weight: 600;
+}
+.legal-home img { width: 28px; height: 28px; }
+.legal-main {
+  width: 100%; max-width: 760px; margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 48px) 64px;
+  line-height: 1.65; font-size: 1rem;
+}
+.legal-main h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 0 0 8px; }
+.legal-main h2 { font-size: 1.2rem; margin: 36px 0 10px; color: var(--teal); }
+.legal-main ul { padding-left: 1.3em; }
+.legal-main li { margin: 6px 0; }
+.legal-main a, .legal-links a { color: var(--teal); }
+.legal-main code { font-family: 'Space Mono', monospace; font-size: 0.92em; }
+/* Muted text kept at >= 4.5:1 on --ink (#ECEAE1 at 75% ≈ 11:1). */
+.legal-meta { color: rgba(236, 234, 225, 0.75); margin: 0 0 24px; }
+.legal-pending {
+  border: 1px solid var(--coral); border-radius: 4px;
+  padding: 12px 16px; color: var(--paper);
+}
+.legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legal-home:focus-visible, .legal-main a:focus-visible, .legal-links a:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: 3px;
+}

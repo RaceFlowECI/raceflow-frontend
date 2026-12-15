@@ -290,6 +290,10 @@
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--paper-dim);
 }
 .rf-foot b { color: var(--paper); font-weight: 700; }
+.rf-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.rf-legal a { color: var(--paper-dim); }
+.rf-legal a:hover, .rf-legal a:focus-visible { color: var(--paper); }
+.rf a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .rf *, .rf *::before, .rf *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

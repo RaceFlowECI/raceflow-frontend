@@ -63,7 +63,7 @@ export default function Amigos() {
         display: 'flex', alignItems: 'center', gap: 10,
         background: 'var(--panel)', position: 'sticky', top: 0, zIndex: 10,
       }}>
-        <button onClick={() => nav('/salas')} style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}>←</button>
+        <button type="button" aria-label="Volver a salas" onClick={() => nav('/salas')} style={{ background: 'none', color: 'var(--paper)', fontSize: 20, padding: 4 }}>←</button>
         <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--paper)', flex: 1 }}>Amigos</h1>
       </div>
 
@@ -79,6 +79,7 @@ export default function Amigos() {
           </p>
           <div style={{ display: 'flex', gap: 8 }}>
             <input
+              type="search" aria-label="Buscar atletas por nombre o correo"
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') doSearch() }}
@@ -140,11 +141,11 @@ export default function Amigos() {
                   <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--paper)' }}>{p.fromName}</p>
                   <p style={{ fontSize: 11, color: 'var(--paper-dim)' }}>{p.fromEmail}</p>
                 </div>
-                <button onClick={() => answer(p.id, true)} style={{
+                <button type="button" onClick={() => answer(p.id, true)} style={{
                   padding: '7px 12px', background: 'var(--teal)', color: 'var(--ink)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>Aceptar</button>
-                <button onClick={() => answer(p.id, false)} style={{
+                <button type="button" onClick={() => answer(p.id, false)} style={{
                   padding: '7px 12px', background: 'rgba(255,107,74,0.16)', color: 'var(--danger)',
                   border: 'none', borderRadius: 9, fontSize: 12, fontWeight: 700,
                 }}>Rechazar</button>
